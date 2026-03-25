@@ -498,8 +498,14 @@ function checkout() {
 }
 
 function goBack() {
-  // Load a special URL that the WebView intercepts to close itself
-  window.location.href = 'unity://close';
+  // Try to close the browser tab/window
+  window.close();
+  // If that didn't work (browser blocks it), show a message
+  setTimeout(() => {
+    if (!document.hidden) {
+      showToast('Press the back button on your device to return to the mall');
+    }
+  }, 500);
 }
 
 function showToast(msg) {
