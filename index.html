@@ -498,10 +498,8 @@ function checkout() {
 }
 
 function goBack() {
-  // Navigate back to trigger WebView's back key handler which closes it
-  history.back();
-  // Fallback: after short delay, try closing
-  setTimeout(() => { try { window.close(); } catch(e) {} }, 300);
+  // Load a special URL that the WebView intercepts to close itself
+  window.location.href = 'unity://close';
 }
 
 function showToast(msg) {
