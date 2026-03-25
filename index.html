@@ -498,16 +498,10 @@ function checkout() {
 }
 
 function goBack() {
-  // Tell Unity to close the WebView
-  if (window.UnityBridge && window.UnityBridge.close) {
-    window.UnityBridge.close();
-  } else if (window.Unity) {
-    window.Unity.call('close');
-  } else {
-    // In browser, just close the window or go back
-    window.close();
-    history.back();
-  }
+  // Navigate back to trigger WebView's back key handler which closes it
+  history.back();
+  // Fallback: after short delay, try closing
+  setTimeout(() => { try { window.close(); } catch(e) {} }, 300);
 }
 
 function showToast(msg) {
